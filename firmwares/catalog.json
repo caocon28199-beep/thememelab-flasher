@@ -1,0 +1,69 @@
+{
+  "brand": "The meme lab",
+  "subtitle": "Trung tâm nạp Firmware ESP32 trực tuyến qua cổng USB-C (WebSerial — Không cần cài Arduino IDE)",
+  "updatedAt": "2026-12-25",
+  "firmwares": [
+    {
+      "id": "beeline_hud_60fps",
+      "name": "Beeline Moto II HUD — Bản 60 FPS GDMA",
+      "version": "v2.1.0",
+      "badge": "Mới nhất • Khuyên dùng",
+      "category": "hud",
+      "chip": "ESP32-S3",
+      "board": "ESP32-S3 SuperMini + Màn tròn 1.28\" GC9A01 (240×240)",
+      "sizeLabel": "~820 KB (Nạp ~8 giây)",
+      "updatedAt": "2026-12-25",
+      "manifest": "firmwares/beeline_hud_60fps/manifest.json",
+      "preview": "assets/beeline_hud_preview.png",
+      "description": "Firmware dẫn đường xe máy chuẩn Bluetooth LE Beeline Moto II cho iPhone. Dùng GDMA SPI 80MHz siêu mượt 50–60 FPS, giữ trọn bản đồ đường phố vector chống rẽ nhầm ngõ, tắt WiFi & loa để tiết kiệm pin 35×35×4mm, có nhắc 'Bật thiết bị khi sạc pin!' ở màn hình chờ.",
+      "tags": [
+        "60 FPS GDMA 80MHz",
+        "BLE Beeline iPhone",
+        "Bản đồ Vector",
+        "Siêu tiết kiệm pin"
+      ],
+      "wiring": [
+        "GC9A01 VCC → 3V3 (hoặc 5V)",
+        "GC9A01 GND → GND",
+        "GC9A01 SCL → GPIO 12 (FSPI CLK)",
+        "GC9A01 SDA → GPIO 11 (FSPI MOSI)",
+        "GC9A01 CS  → GPIO 10",
+        "GC9A01 DC  → GPIO 9",
+        "GC9A01 RST → GPIO 8",
+        "Pin 3.7V (-) → B- | Pin (+) → Công tắc SS12D00 → B+"
+      ],
+      "controls": [
+        "1 bấm nút BOOT: Đổi mức Zoom Bản đồ (Tự động → Gần → Vừa → Xa)",
+        "2 bấm nút BOOT: Bật / Tắt Hắt kính lái (Lật gương ngang)",
+        "3 bấm nút BOOT: Xoay màn hình 90° (tự lưu Flash)",
+        "Giữ nút BOOT 1.5s: Chạy thử Demo Bản đồ Beeline"
+      ]
+    },
+    {
+      "id": "beeline_hud_v2_backup",
+      "name": "Beeline Moto II HUD — Bản Dự Phòng v2.0",
+      "version": "v2.0.0",
+      "badge": "Backup",
+      "category": "hud",
+      "chip": "ESP32-S3",
+      "board": "ESP32-S3 SuperMini + Màn tròn 1.28\" GC9A01 (240×240)",
+      "sizeLabel": "~818 KB",
+      "updatedAt": "2026-12-20",
+      "manifest": "firmwares/beeline_hud_v2_backup/manifest.json",
+      "preview": "assets/beeline_hud_preview.png",
+      "description": "Phiên bản Beeline Moto II BLE ổn định (SPI 40MHz) dùng để dự phòng hoặc so sánh khi cần thử nghiệm với dây nối màn hình dài.",
+      "tags": [
+        "SPI 40MHz",
+        "BLE Beeline iPhone",
+        "Bản đồ Vector",
+        "Ổn định"
+      ],
+      "wiring": [
+        "SCL=12, SDA=11, CS=10, DC=9, RST=8, VCC=3V3, GND=GND"
+      ],
+      "controls": [
+        "1 bấm: Zoom | 2 bấm: Hắt kính | 3 bấm: Xoay 90° | Giữ 1.5s: Demo"
+      ]
+    }
+  ]
+}

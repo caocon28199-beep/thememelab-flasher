@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The meme lab — ESP32 Online Web Flasher</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <img src="assets/logo.png" alt="The meme lab" class="brand-logo" />
+        <div>
+          <div class="brand-title">The meme lab <span class="pill-tag">WEB FLASHER</span></div>
+          <p class="brand-sub" id="site-subtitle">Nạp Firmware ESP32 trực tuyến qua cổng USB-C (Chrome / Edge)</p>
+        </div>
+      </div>
+      <div class="header-status">
+        <span id="serial-badge" class="status-badge">Đang kiểm tra WebSerial...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Canh bao neu khong dung Chrome/Edge hoac khong co HTTPS -->
+    <section id="browser-warning" class="alert-banner hidden">
+      <div class="alert-icon">⚠️</div>
+      <div>
+        <strong>Trình duyệt hiện tại chưa hỗ trợ nạp USB trực tiếp (WebSerial)!</strong>
+        <p>Hãy mở trang này bằng <b>Google Chrome</b>, <b>Microsoft Edge</b> hoặc <b>Brave</b> trên máy tính Windows / macOS / Linux (chạy qua HTTPS trên GitHub Pages hoặc <code>http://localhost</code>).</p>
+      </div>
+    </section>
+
+    <!-- Thanh loc danh muc -->
+    <section class="toolbar">
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="tab-btn active" data-filter="all">Tất cả Firmware</button>
+        <button class="tab-btn" data-filter="hud">HUD Xe Máy</button>
+        <button class="tab-btn" data-filter="ESP32-S3">ESP32-S3</button>
+        <button class="tab-btn" data-filter="custom">⚡ Nạp file .bin từ máy</button>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Tìm theo tên firmware, chip..." autocomplete="off" />
+      </div>
+    </section>
+
+    <!-- Danh sach Firmware -->
+    <section id="catalog-section">
+      <div id="firmware-grid" class="fw-grid">
+        <div class="loading-box">Đang tải danh sách firmware...</div>
+      </div>
+    </section>
+
+    <!-- Che do nap file .bin tuy chon tu may tinh -->
+    <section id="custom-section" class="custom-panel hidden">
+      <div class="custom-card">
+        <div class="custom-head">
+          <h2>⚡ Nạp file <code>.bin</code> trực tiếp từ máy tính</h2>
+          <p>Dùng khi bạn vừa biên dịch file <code>.merged.bin</code> (offset <code>0x0</code>) hoặc file <code>.bin</code> ứng dụng (offset <code>0x10000</code>) và muốn nạp nhanh không cần cài công cụ.</p>
+        </div>
+
+        <div class="custom-form">
+          <div class="form-row">
+            <label for="custom-chip">Dòng chip ESP32</label>
+            <select id="custom-chip">
+              <option value="ESP32-S3" selected>ESP32-S3 (SuperMini / DevKit)</option>
+              <option value="ESP32">ESP32 (Thường)</option>
+              <option value="ESP32-C3">ESP32-C3</option>
+              <option value="ESP32-C6">ESP32-C6</option>
+              <option value="ESP32-S2">ESP32-S2</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="custom-offset">Địa chỉ nạp (Hex Offset)</label>
+            <select id="custom-offset">
+              <option value="0" selected>0x0 — File gộp (.merged.bin)</option>
+              <option value="65536">0x10000 — Chỉ nạp file App (.ino.bin)</option>
+            </select>
+          </div>
+
+          <div class="form-row full">
+            <label for="custom-file">Chọn file <code>.bin</code> trên máy tính</label>
+            <input type="file" id="custom-file" accept=".bin" />
+          </div>
+        </div>
+
+        <div id="custom-file-info" class="custom-info hidden"></div>
+
+        <div class="custom-actions">
+          <div id="custom-flash-holder">
+            <button class="btn-flash disabled" disabled>Chọn file .bin để bắt đầu nạp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Huong dan nhanh -->
+    <section class="guide-grid">
+      <div class="guide-card">
+        <div class="guide-step">1</div>
+        <h3>Cắm cáp USB-C truyền dữ liệu</h3>
+        <p>Dùng cáp USB-C có dây dữ liệu (tránh cáp chỉ sạc). Nếu máy tính không thấy cổng COM trên ESP32-S3 SuperMini, hãy <b>giữ nút BOOT</b> rồi mới cắm cáp USB-C.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-step">2</div>
+        <h3>Bấm "Nạp Firmware Ngay"</h3>
+        <p>Chọn đúng cổng <b>USB JTAG / Serial</b> trong cửa sổ bật lên của Chrome/Edge. Chọn <i>Install</i> — quá trình nạp chỉ mất khoảng <b>8–15 giây</b>.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-step">3</div>
+        <h3>Khởi động lại & Kết nối iPhone</h3>
+        <p>Sau khi báo thành công, rút cáp hoặc bấm nút <b>RESET</b>. Màn hình sáng lên và tự phát Bluetooth để kết nối ngay trong app trên iPhone.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 <b>The meme lab</b> — Powered by ESP Web Tools & GitHub Pages</span>
+      <span id="catalog-updated"></span>
+    </div>
+  </footer>
+
+  <!-- Lightbox phong to anh xem truoc -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Xem trước giao diện" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
